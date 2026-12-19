@@ -85,9 +85,9 @@ class ScrollTest {
 
     @Test
     void runMultiplePages() throws Exception {
-        RunContext runContext = runContextFactory.of();
+        var runContext = runContextFactory.of();
 
-        Scroll task = Scroll.builder()
+        var task = Scroll.builder()
             .connection(OpensearchConnection.builder().hosts(Property.ofValue(hosts)).build())
             .indexes(Property.ofValue(Collections.singletonList("gbif")))
             .request("""
@@ -99,12 +99,12 @@ class ScrollTest {
                 }""")
             .build();
 
-        Scroll.Output run = task.run(runContext);
+        var run = task.run(runContext);
 
         assertThat(run.getSize(), is(900L));
 
         Set<Object> keys = new HashSet<>();
-        try (BufferedInputStream input = new BufferedInputStream(storageInterface.get(TenantService.MAIN_TENANT, null, run.getUri()))) {
+        try (var input = new BufferedInputStream(storageInterface.get(TenantService.MAIN_TENANT, null, run.getUri()))) {
             FileSerde.read(input, row -> keys.add(((Map<?, ?>) row).get("key")));
         }
 

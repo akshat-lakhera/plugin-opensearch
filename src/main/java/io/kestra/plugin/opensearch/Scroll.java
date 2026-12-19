@@ -97,7 +97,7 @@ public class Scroll extends AbstractSearch implements RunnableTask<Scroll.Output
                 requestsCount.incrementAndGet();
 
                 // FileSerde.writeAll closes the output stream, so all pages must go through a single call
-                Flux<Map> hitFlux = Flux.just(searchResponse.hits())
+                var hitFlux = Flux.just(searchResponse.hits())
                     .expand(hits ->
                     {
                         if (hits.hits().isEmpty()) {
@@ -155,7 +155,7 @@ public class Scroll extends AbstractSearch implements RunnableTask<Scroll.Output
 
         try {
             client.clearScroll(clearScrollRequest);
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             logger.warn("Failed to clear scroll", e);
         }
     }
