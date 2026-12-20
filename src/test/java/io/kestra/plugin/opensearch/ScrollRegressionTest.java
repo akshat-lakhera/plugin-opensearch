@@ -107,7 +107,7 @@ class ScrollRegressionTest {
     }
 
     private void assertStoredNames(Scroll.Output output, List<String> expected) throws Exception {
-        List<String> actual = new ArrayList<>();
+        var actual = new ArrayList<String>();
         try (var input = new BufferedInputStream(storageInterface.get(TenantService.MAIN_TENANT, null, output.getUri()))) {
             FileSerde.read(input, row -> actual.add((String) ((Map<?, ?>) row).get("name")));
         }
